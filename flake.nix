@@ -1,7 +1,7 @@
 {
   description = "Heldendokument-Generator und Webinterface dazu";
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     utils.url = "github:numtide/flake-utils";
     nix-filter.url = "github:numtide/nix-filter";
     wds-handouts = {
@@ -40,9 +40,8 @@
             sha256 = "b852e682f0c66de4db1835f8545ff2e94761549987a4607447b069e973f50b1d";
           };
           carita = ./CaritaBold.ttf;
-          tex = pkgs.texlive.combine {
-            inherit (pkgs.texlive)
-              scheme-minimal
+          tex = pkgs.texliveMinimal.withPackages (
+            ps: with ps; [
               latex-bin
               tools
               collection-luatex
@@ -64,8 +63,8 @@
               eso-pic
               shadowtext
               latexmk
-              ;
-          };
+            ]
+          );
           binSh = pkgs.runCommand "bin-sh" { } ''
             mkdir -p $out/bin $out/tmp
             ln -s ${pkgs.bash}/bin/bash $out/bin/sh

@@ -17,6 +17,19 @@ local d = {
 d.Poison.__metatable = d.Poison
 setmetatable(d.Poison, d.Poison)
 
+--  returns the non-numeric keys of t in sorted order, so that generated
+--  documentation does not depend on the iteration order of pairs().
+local function sorted_keys(t)
+  local keys = {}
+  for k,_ in pairs(t) do
+    if type(k) ~= "number" then
+      table.insert(keys, k)
+    end
+  end
+  table.sort(keys)
+  return keys
+end
+
 function d.context:push(name)
   table.insert(self, name)
 end
@@ -126,14 +139,12 @@ function doc_printer:repr(input, indents, named)
         if indents > 0 then self:nl() end
         self:repr(v, indents - 1, child_named)
       end
-      for k,v in pairs(val.value) do
-        if type(k) ~= "number" then
-          if first then first = false else self:sym(", ") end
-          if indents > 0 then self:nl() end
-          self:id(k)
-          self:sym(" = ")
-          self:repr(v, indents - 1, false)
-        end
+      for _,k in ipairs(sorted_keys(val.value)) do
+        if first then first = false else self:sym(", ") end
+        if indents > 0 then self:nl() end
+        self:id(k)
+        self:sym(" = ")
+        self:repr(val.value[k], indents - 1, false)
       end
       if indents > 0 then
         self.levels = self.levels - 1
@@ -1105,7 +1116,8 @@ end
 function d.Multivalue:proto_param_values(printer)
   io.write("<tr><th>known</th><td>")
   local first = true
-  for k,v in pairs(self.known_items) do
+  for _,k in ipairs(sorted_keys(self.known_items)) do
+    local v = self.known_items[k]
     if first then first = false else io.write(", ") end
     if type(v) == "string" then
       io.write("<code>\"" .. v .. "\"</code>")
@@ -1339,7 +1351,8 @@ function d:typeclass_docs()
   io.write("</section>")
 
   prototype_header("Multivalue", {
-    {inner = "Innerer Typ", known = "Bekannte Werte und Untertypen"}
+    {inner = "Innerer Typ"},
+    {known = "Bekannte Werte und Untertypen"},
   })
   doc_printer:p([[
     <em>Multivalue</em> definiert Typen für Auflistungen von Werten, die meistens im Ausgabedokument mit Kommas getrennt hintereinander geschrieben werden.

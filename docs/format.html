@@ -363,21 +363,13 @@ einzelnen Seiten beschrieben.</p>
 
 <p>Ein einzelner oder eine Liste von Werten, die jeweils entweder den Typ String oder einen Typen in <i>known</i> haben.</p>
 
-</section><section><h2 id="Vorteile">Vorteile (<a href="#Multivalue">Multivalue</a>)</h2><p>Werte der Prototypenparameter:</p><table class="protoparam"><tr><th>known</th><td>(<a href="#BegabungFuerTalentgruppe">BegabungFuerTalentgruppe</a>, <em>merge</em>), (<a href="#AkademischeAusbildung">AkademischeAusbildung</a>, <em>merge</em>), <code>"Gutes Gedächtnis"</code>, (<a href="#BegabungFuerEigenschaft">BegabungFuerEigenschaft</a>, <em>merge</em>), (<a href="#BegabungFuerTalent">BegabungFuerTalent</a>, <em>merge</em>), (<a href="#Flink">Flink</a>, <em>forbid</em>), <code>"Eisern"</code>, <code>"Eidetisches Gedächtnis"</code></td></tr></table>
+</section><section><h2 id="Vorteile">Vorteile (<a href="#Multivalue">Multivalue</a>)</h2><p>Werte der Prototypenparameter:</p><table class="protoparam"><tr><th>known</th><td>(<a href="#AkademischeAusbildung">AkademischeAusbildung</a>, <em>merge</em>), (<a href="#BegabungFuerEigenschaft">BegabungFuerEigenschaft</a>, <em>merge</em>), (<a href="#BegabungFuerTalent">BegabungFuerTalent</a>, <em>merge</em>), (<a href="#BegabungFuerTalentgruppe">BegabungFuerTalentgruppe</a>, <em>merge</em>), <code>"Eidetisches Gedächtnis"</code>, <code>"Eisern"</code>, (<a href="#Flink">Flink</a>, <em>forbid</em>), <code>"Gutes Gedächtnis"</code></td></tr></table>
 
 <p>Liste von nicht-magischen Vorteilen.</p><p>Ein einzelner oder eine Liste von Werten, die jeweils entweder den Typ String oder einen Typen in <i>known</i> haben.</p>
 
 <div class="example"><h4>Beispiel</h4><pre><code>Vorteile <span class="sym">{</span>
   <span class="sym">"</span><span class="metasym">Balance</span><span class="sym">"</span><span class="sym">,</span> BegabungFuerTalentgruppe <span class="sym">{</span><span class="sym">"</span><span class="metasym">Nahkampf</span><span class="sym">"</span><span class="sym">},</span> <span class="sym">"</span><span class="metasym">Eisern</span><span class="sym">"</span><span class="sym">,</span> Flink(<span class="num">1</span>)<span class="sym">,</span> <span class="sym">"</span><span class="metasym">Verbindungen 5</span><span class="sym">"</span>
 <span class="sym">}</span></code></pre></div>
-
-<h3 id="BegabungFuerTalentgruppe">BegabungFuerTalentgruppe (<a href="#List">List</a>)</h3><p>Werte der Prototypenparameter:</p><table class="protoparam"><tr><th>items</th><td><a href="#Talentgruppe">Talentgruppe</a></table>
-
-<p>Begabung für eine oder mehrere Talentgruppen.</p>
-
-<h4 id="Talentgruppe">Talentgruppe (<a href="#Matching">Matching</a>)</h4><p>Werte der Prototypenparameter:</p><table class="protoparam"><tr><th>patterns</th><td><code>Kampf</code>, <code>Nahkampf</code>, <code>Fernkampf</code>, <code>Koerper</code>, <code>Gesellschaft</code>, <code>Natur</code>, <code>Wissen</code>, <code>SprachenUndSchriften</code>, <code>Handwerk</code></td></tr></table>
-
-<p>Eine der existierenden Talentgruppen</p>
 
 <h3 id="AkademischeAusbildung">AkademischeAusbildung (<a href="#List">List</a>)</h3><p>Werte der Prototypenparameter:</p><table class="protoparam"><tr><th>items</th><td><a href="#Ausbildungsname">Ausbildungsname</a><tr><th>min</th><td>0</td></tr><tr><th>max</th><td>1</td></tr></table>
 
@@ -399,6 +391,14 @@ einzelnen Seiten beschrieben.</p>
 
 <p>Begabung für ein oder mehrere Talente</p>
 
+<h3 id="BegabungFuerTalentgruppe">BegabungFuerTalentgruppe (<a href="#List">List</a>)</h3><p>Werte der Prototypenparameter:</p><table class="protoparam"><tr><th>items</th><td><a href="#Talentgruppe">Talentgruppe</a></table>
+
+<p>Begabung für eine oder mehrere Talentgruppen.</p>
+
+<h4 id="Talentgruppe">Talentgruppe (<a href="#Matching">Matching</a>)</h4><p>Werte der Prototypenparameter:</p><table class="protoparam"><tr><th>patterns</th><td><code>Kampf</code>, <code>Nahkampf</code>, <code>Fernkampf</code>, <code>Koerper</code>, <code>Gesellschaft</code>, <code>Natur</code>, <code>Wissen</code>, <code>SprachenUndSchriften</code>, <code>Handwerk</code></td></tr></table>
+
+<p>Eine der existierenden Talentgruppen</p>
+
 <h3 id="Flink">Flink (<a href="#Primitive">Primitive</a>)</h3><p>Werte der Prototypenparameter:</p><table class="protoparam"><tr><th>inner</th><td>number</td></tr>
 <tr><th>optional</th><td>false</td></tr>
 <tr><th>decimals</th><td>0</td></tr>
@@ -408,7 +408,7 @@ einzelnen Seiten beschrieben.</p>
 
 <p>Flink(2) ist exklusiv für Goblins, die es zweimal wählen dürfen.</p>
 
-</section><section><h2 id="Vorteile.Magisch">Vorteile.Magisch (<a href="#Multivalue">Multivalue</a>)</h2><p>Werte der Prototypenparameter:</p><table class="protoparam"><tr><th>known</th><td><code>"Viertelzauberer"</code>, (<a href="#UebernatuerlicheBegabung">UebernatuerlicheBegabung</a>, <em>merge</em>), (<a href="#BegabungFuerZauber">BegabungFuerZauber</a>, <em>merge</em>), <code>"Halbzauberer"</code>, <code>"Eigeboren"</code>, (<a href="#Meisterhandwerk">Meisterhandwerk</a>, <em>merge</em>), (<a href="#AstraleRegeneration">AstraleRegeneration</a>, <em>forbid</em>), (<a href="#BegabungFuerRitual">BegabungFuerRitual</a>, <em>merge</em>), (<a href="#BegabungFuerMerkmal">BegabungFuerMerkmal</a>, <em>merge</em>), <code>"Vollzauberer"</code></td></tr></table>
+</section><section><h2 id="Vorteile.Magisch">Vorteile.Magisch (<a href="#Multivalue">Multivalue</a>)</h2><p>Werte der Prototypenparameter:</p><table class="protoparam"><tr><th>known</th><td>(<a href="#AstraleRegeneration">AstraleRegeneration</a>, <em>forbid</em>), (<a href="#BegabungFuerMerkmal">BegabungFuerMerkmal</a>, <em>merge</em>), (<a href="#BegabungFuerRitual">BegabungFuerRitual</a>, <em>merge</em>), (<a href="#BegabungFuerZauber">BegabungFuerZauber</a>, <em>merge</em>), <code>"Eigeboren"</code>, <code>"Halbzauberer"</code>, (<a href="#Meisterhandwerk">Meisterhandwerk</a>, <em>merge</em>), (<a href="#UebernatuerlicheBegabung">UebernatuerlicheBegabung</a>, <em>merge</em>), <code>"Viertelzauberer"</code>, <code>"Vollzauberer"</code></td></tr></table>
 
 <p>Liste von magischen Vorteilen.</p><p>Ein einzelner oder eine Liste von Werten, die jeweils entweder den Typ String oder einen Typen in <i>known</i> haben.</p>
 
@@ -416,18 +416,6 @@ einzelnen Seiten beschrieben.</p>
   BegabungFuerMerkmal <span class="sym">{</span><span class="sym">"</span><span class="metasym">Antimagie</span><span class="sym">"</span><span class="sym">,</span> Elementar <span class="sym">{</span><span class="sym">"</span><span class="metasym">Eis</span><span class="sym">"</span><span class="sym">}},</span>
   Meisterhandwerk <span class="sym">{</span><span class="sym">"</span><span class="metasym">Alchimie</span><span class="sym">"</span><span class="sym">},</span> <span class="sym">"</span><span class="metasym">Feste Matrix</span><span class="sym">"</span><span class="sym">,</span> <span class="sym">"</span><span class="metasym">Vollzauberer</span><span class="sym">"</span>
 <span class="sym">}</span></code></pre></div>
-
-<h3 id="UebernatuerlicheBegabung">UebernatuerlicheBegabung (<a href="#List">List</a>)</h3><p>Werte der Prototypenparameter:</p><table class="protoparam"><tr><th>items</th><td><a href="#String">String</a></table>
-
-<p>Liste von Talenten, für die eine Übernatürliche Begabung existiert.</p>
-
-<h3 id="BegabungFuerZauber">BegabungFuerZauber (<a href="#List">List</a>)</h3><p>Werte der Prototypenparameter:</p><table class="protoparam"><tr><th>items</th><td><a href="#String">String</a></table>
-
-<p>Begabung für einen oder mehrere Zauber</p>
-
-<h3 id="Meisterhandwerk">Meisterhandwerk (<a href="#List">List</a>)</h3><p>Werte der Prototypenparameter:</p><table class="protoparam"><tr><th>items</th><td><a href="#String">String</a></table>
-
-<p>Liste von Talenten, für die ein Meisterhandwerk existiert.</p>
 
 <h3 id="AstraleRegeneration">AstraleRegeneration (<a href="#Primitive">Primitive</a>)</h3><p>Werte der Prototypenparameter:</p><table class="protoparam"><tr><th>inner</th><td>number</td></tr>
 <tr><th>optional</th><td>false</td></tr>
@@ -438,15 +426,19 @@ einzelnen Seiten beschrieben.</p>
 
 <p>Astrale Regeneration I, II oder III</p>
 
-<h3 id="BegabungFuerRitual">BegabungFuerRitual (<a href="#List">List</a>)</h3><p>Werte der Prototypenparameter:</p><table class="protoparam"><tr><th>items</th><td><a href="#String">String</a></table>
-
-<p>Begabung für ein oder mehrere Rituale</p>
-
-<h3 id="BegabungFuerMerkmal">BegabungFuerMerkmal (<a href="#Multivalue">Multivalue</a>)</h3><p>Werte der Prototypenparameter:</p><table class="protoparam"><tr><th>known</th><td>(<a href="#Elementar">Elementar</a>, <em>merge</em>), (<a href="#Daemonisch">Daemonisch</a>, <em>merge</em>)</td></tr></table>
+<h3 id="BegabungFuerMerkmal">BegabungFuerMerkmal (<a href="#Multivalue">Multivalue</a>)</h3><p>Werte der Prototypenparameter:</p><table class="protoparam"><tr><th>known</th><td>(<a href="#Daemonisch">Daemonisch</a>, <em>merge</em>), (<a href="#Elementar">Elementar</a>, <em>merge</em>)</td></tr></table>
 
 <p>Begabung für ein oder mehrere Merkmale.</p><p>Ein einzelner oder eine Liste von Werten, die jeweils entweder den Typ String oder einen Typen in <i>known</i> haben.</p>
 
-<h3 id="Elementar">Elementar (<a href="#List">List</a>)</h3><p>Werte der Prototypenparameter:</p><table class="protoparam"><tr><th>items</th><td><a href="#Element">Element</a></table>
+<h4 id="Daemonisch">Daemonisch (<a href="#List">List</a>)</h4><p>Werte der Prototypenparameter:</p><table class="protoparam"><tr><th>items</th><td><a href="#Domaene">Domaene</a></table>
+
+<p>Spezifikation dämonischer Merkmale.</p>
+
+<h5 id="Domaene">Domaene (<a href="#Matching">Matching</a>)</h5><p>Werte der Prototypenparameter:</p><table class="protoparam"><tr><th>patterns</th><td><code>gesamt</code>, <code>Blakharaz</code>, <code>Belhalhar</code>, <code>Charyptoroth</code>, <code>Lolgramoth</code>, <code>Thargunitoth</code>, <code>Amazeroth</code>, <code>Belshirash</code>, <code>Asfaloth</code>, <code>Tasfarelel</code>, <code>Belzhorash</code>, <code>Agrimoth</code>, <code>Belkelel</code></td></tr></table>
+
+<p>Name einer Domäne, oder 'gesamt'</p>
+
+<h4 id="Elementar">Elementar (<a href="#List">List</a>)</h4><p>Werte der Prototypenparameter:</p><table class="protoparam"><tr><th>items</th><td><a href="#Element">Element</a></table>
 
 <p>Spezifikation elementarer Merkmale.</p>
 
@@ -454,15 +446,23 @@ einzelnen Seiten beschrieben.</p>
 
 <p>Name eines Elements, oder 'gesamt'.</p>
 
-<h3 id="Daemonisch">Daemonisch (<a href="#List">List</a>)</h3><p>Werte der Prototypenparameter:</p><table class="protoparam"><tr><th>items</th><td><a href="#Domaene">Domaene</a></table>
+<h3 id="BegabungFuerRitual">BegabungFuerRitual (<a href="#List">List</a>)</h3><p>Werte der Prototypenparameter:</p><table class="protoparam"><tr><th>items</th><td><a href="#String">String</a></table>
 
-<p>Spezifikation dämonischer Merkmale.</p>
+<p>Begabung für ein oder mehrere Rituale</p>
 
-<h3 id="Domaene">Domaene (<a href="#Matching">Matching</a>)</h3><p>Werte der Prototypenparameter:</p><table class="protoparam"><tr><th>patterns</th><td><code>gesamt</code>, <code>Blakharaz</code>, <code>Belhalhar</code>, <code>Charyptoroth</code>, <code>Lolgramoth</code>, <code>Thargunitoth</code>, <code>Amazeroth</code>, <code>Belshirash</code>, <code>Asfaloth</code>, <code>Tasfarelel</code>, <code>Belzhorash</code>, <code>Agrimoth</code>, <code>Belkelel</code></td></tr></table>
+<h3 id="BegabungFuerZauber">BegabungFuerZauber (<a href="#List">List</a>)</h3><p>Werte der Prototypenparameter:</p><table class="protoparam"><tr><th>items</th><td><a href="#String">String</a></table>
 
-<p>Name einer Domäne, oder 'gesamt'</p>
+<p>Begabung für einen oder mehrere Zauber</p>
 
-</section><section><h2 id="Nachteile">Nachteile (<a href="#Multivalue">Multivalue</a>)</h2><p>Werte der Prototypenparameter:</p><table class="protoparam"><tr><th>known</th><td><code>"Behäbig"</code>, <code>"Kleinwüchsig"</code>, (<a href="#UnfaehigkeitFuerTalentgruppe">UnfaehigkeitFuerTalentgruppe</a>, <em>merge</em>), <code>"Zwergenwuchs"</code>, <code>"Unstet"</code>, (<a href="#UnfaehigkeitFuerTalent">UnfaehigkeitFuerTalent</a>, <em>merge</em>), <code>"Lahm"</code>, <code>"Glasknochen"</code></td></tr></table>
+<h3 id="Meisterhandwerk">Meisterhandwerk (<a href="#List">List</a>)</h3><p>Werte der Prototypenparameter:</p><table class="protoparam"><tr><th>items</th><td><a href="#String">String</a></table>
+
+<p>Liste von Talenten, für die ein Meisterhandwerk existiert.</p>
+
+<h3 id="UebernatuerlicheBegabung">UebernatuerlicheBegabung (<a href="#List">List</a>)</h3><p>Werte der Prototypenparameter:</p><table class="protoparam"><tr><th>items</th><td><a href="#String">String</a></table>
+
+<p>Liste von Talenten, für die eine Übernatürliche Begabung existiert.</p>
+
+</section><section><h2 id="Nachteile">Nachteile (<a href="#Multivalue">Multivalue</a>)</h2><p>Werte der Prototypenparameter:</p><table class="protoparam"><tr><th>known</th><td><code>"Behäbig"</code>, <code>"Glasknochen"</code>, <code>"Kleinwüchsig"</code>, <code>"Lahm"</code>, (<a href="#UnfaehigkeitFuerTalent">UnfaehigkeitFuerTalent</a>, <em>merge</em>), (<a href="#UnfaehigkeitFuerTalentgruppe">UnfaehigkeitFuerTalentgruppe</a>, <em>merge</em>), <code>"Unstet"</code>, <code>"Zwergenwuchs"</code></td></tr></table>
 
 <p>Liste von nicht-magischen Nachteilen (außer schlechten Eigenschaften)</p><p>Ein einzelner oder eine Liste von Werten, die jeweils entweder den Typ String oder einen Typen in <i>known</i> haben.</p>
 
@@ -470,13 +470,13 @@ einzelnen Seiten beschrieben.</p>
   <span class="sym">"</span><span class="metasym">Impulsiv</span><span class="sym">"</span><span class="sym">,</span> <span class="sym">"</span><span class="metasym">Zwergenwuchs</span><span class="sym">"</span><span class="sym">,</span> UnfaehigkeitFuerTalent <span class="sym">{</span><span class="sym">"</span><span class="metasym">Schwimmen</span><span class="sym">"</span><span class="sym">}</span>
 <span class="sym">}</span></code></pre></div>
 
-<h3 id="UnfaehigkeitFuerTalentgruppe">UnfaehigkeitFuerTalentgruppe (<a href="#List">List</a>)</h3><p>Werte der Prototypenparameter:</p><table class="protoparam"><tr><th>items</th><td><a href="#Talentgruppe">Talentgruppe</a></table>
-
-<p>Unfähigkeit für eine oder mehrere Talentgruppen</p>
-
 <h3 id="UnfaehigkeitFuerTalent">UnfaehigkeitFuerTalent (<a href="#List">List</a>)</h3><p>Werte der Prototypenparameter:</p><table class="protoparam"><tr><th>items</th><td><a href="#String">String</a></table>
 
 <p>Unfähigkeit für ein oder mehrere bestimmte Talente</p>
+
+<h3 id="UnfaehigkeitFuerTalentgruppe">UnfaehigkeitFuerTalentgruppe (<a href="#List">List</a>)</h3><p>Werte der Prototypenparameter:</p><table class="protoparam"><tr><th>items</th><td><a href="#Talentgruppe">Talentgruppe</a></table>
+
+<p>Unfähigkeit für eine oder mehrere Talentgruppen</p>
 
 </section><section><h2 id="Nachteile.Eigenschaften">Nachteile.Eigenschaften (<a href="#List">List</a>)</h2><p>Werte der Prototypenparameter:</p><table class="protoparam"><tr><th>items</th><td><a href="#SchlechteEigenschaft">SchlechteEigenschaft</a></table>
 
@@ -518,7 +518,7 @@ einzelnen Seiten beschrieben.</p>
   <span class="sym">"</span><span class="metasym">Lästige Mindergeister</span><span class="sym">"</span>
 <span class="sym">}</span></code></pre></div>
 
-<h3 id="UnfaehigkeitFuerMerkmal">UnfaehigkeitFuerMerkmal (<a href="#Multivalue">Multivalue</a>)</h3><p>Werte der Prototypenparameter:</p><table class="protoparam"><tr><th>known</th><td>(<a href="#Elementar">Elementar</a>, <em>merge</em>), (<a href="#Daemonisch">Daemonisch</a>, <em>merge</em>)</td></tr></table>
+<h3 id="UnfaehigkeitFuerMerkmal">UnfaehigkeitFuerMerkmal (<a href="#Multivalue">Multivalue</a>)</h3><p>Werte der Prototypenparameter:</p><table class="protoparam"><tr><th>known</th><td>(<a href="#Daemonisch">Daemonisch</a>, <em>merge</em>), (<a href="#Elementar">Elementar</a>, <em>merge</em>)</td></tr></table>
 
 <p>Unfähigkeit für ein oder mehrere Merkmale.</p><p>Ein einzelner oder eine Liste von Werten, die jeweils entweder den Typ String oder einen Typen in <i>known</i> haben.</p>
 
@@ -739,7 +739,7 @@ einzelnen Seiten beschrieben.</p>
 
 <p>Liste von Orten, für die Ortskenntnis besteht.</p><p>Ein einzelner oder eine Liste von Werten, die jeweils entweder den Typ String oder einen Typen in <i>known</i> haben.</p>
 
-</section><section><h2 id="SF.Nahkampf">SF.Nahkampf (<a href="#Multivalue">Multivalue</a>)</h2><p>Werte der Prototypenparameter:</p><table class="protoparam"><tr><th>known</th><td>(<a href="#Schildkampf">Schildkampf</a>, <em>merge</em>), <code>"Linkhand"</code>, (<a href="#Parierwaffen">Parierwaffen</a>, <em>merge</em>), (<a href="#Ruestungsgewoehnung">Ruestungsgewoehnung</a>, <em>merge</em>), <code>"Kampfgespür"</code>, (<a href="#Ausweichen">Ausweichen</a>, <em>merge</em>), <code>"Klingentänzer"</code>, <code>"Kampfreflexe"</code></td></tr></table>
+</section><section><h2 id="SF.Nahkampf">SF.Nahkampf (<a href="#Multivalue">Multivalue</a>)</h2><p>Werte der Prototypenparameter:</p><table class="protoparam"><tr><th>known</th><td>(<a href="#Ausweichen">Ausweichen</a>, <em>merge</em>), <code>"Kampfgespür"</code>, <code>"Kampfreflexe"</code>, <code>"Klingentänzer"</code>, <code>"Linkhand"</code>, (<a href="#Parierwaffen">Parierwaffen</a>, <em>merge</em>), (<a href="#Ruestungsgewoehnung">Ruestungsgewoehnung</a>, <em>merge</em>), (<a href="#Schildkampf">Schildkampf</a>, <em>merge</em>)</td></tr></table>
 
 <p>Liste von Nahkampf-Sonderfertigkeiten.</p><p>Ein einzelner oder eine Liste von Werten, die jeweils entweder den Typ String oder einen Typen in <i>known</i> haben.</p>
 
@@ -747,9 +747,9 @@ einzelnen Seiten beschrieben.</p>
   <span class="sym">"</span><span class="metasym">Aufmerksamkeit</span><span class="sym">"</span><span class="sym">,</span> Ausweichen <span class="sym">{</span>I<span class="sym">,</span> II<span class="sym">},</span> <span class="sym">"</span><span class="metasym">Kampfreflexe</span><span class="sym">"</span><span class="sym">,</span> <span class="sym">"</span><span class="metasym">Wuchtschlag</span><span class="sym">"</span>
 <span class="sym">}</span></code></pre></div>
 
-<h3 id="Schildkampf">Schildkampf (<a href="#Numbered">Numbered</a>)</h3><p>Werte der Prototypenparameter:</p><table class="protoparam"><tr><th>max</th><td>2</td></tr></table>
+<h3 id="Ausweichen">Ausweichen (<a href="#Numbered">Numbered</a>)</h3><p>Werte der Prototypenparameter:</p><table class="protoparam"><tr><th>max</th><td>3</td></tr></table>
 
-<p>Die SF Schildkampf, unterteilt in I und II.</p>
+<p>Die SF Ausweichen, unterteilt in I, II und III.</p>
 
 <h3 id="Parierwaffen">Parierwaffen (<a href="#Numbered">Numbered</a>)</h3><p>Werte der Prototypenparameter:</p><table class="protoparam"><tr><th>max</th><td>2</td></tr></table>
 
@@ -759,17 +759,21 @@ einzelnen Seiten beschrieben.</p>
 
 <p>Die SF Rüstungsgewöhnung, unterteilt in I, II und III.</p>
 
-<h3 id="Ausweichen">Ausweichen (<a href="#Numbered">Numbered</a>)</h3><p>Werte der Prototypenparameter:</p><table class="protoparam"><tr><th>max</th><td>3</td></tr></table>
+<h3 id="Schildkampf">Schildkampf (<a href="#Numbered">Numbered</a>)</h3><p>Werte der Prototypenparameter:</p><table class="protoparam"><tr><th>max</th><td>2</td></tr></table>
 
-<p>Die SF Ausweichen, unterteilt in I, II und III.</p>
+<p>Die SF Schildkampf, unterteilt in I und II.</p>
 
-</section><section><h2 id="SF.Fernkampf">SF.Fernkampf (<a href="#Multivalue">Multivalue</a>)</h2><p>Werte der Prototypenparameter:</p><table class="protoparam"><tr><th>known</th><td>(<a href="#Scharfschuetze">Scharfschuetze</a>, <em>merge</em>), (<a href="#Schnellladen">Schnellladen</a>, <em>merge</em>), (<a href="#Meisterschuetze">Meisterschuetze</a>, <em>merge</em>), <code>"Geschützmeister"</code></td></tr></table>
+</section><section><h2 id="SF.Fernkampf">SF.Fernkampf (<a href="#Multivalue">Multivalue</a>)</h2><p>Werte der Prototypenparameter:</p><table class="protoparam"><tr><th>known</th><td><code>"Geschützmeister"</code>, (<a href="#Meisterschuetze">Meisterschuetze</a>, <em>merge</em>), (<a href="#Scharfschuetze">Scharfschuetze</a>, <em>merge</em>), (<a href="#Schnellladen">Schnellladen</a>, <em>merge</em>)</td></tr></table>
 
 <p>Liste von Fernkampf-Sonderfertigkeiten.</p><p>Ein einzelner oder eine Liste von Werten, die jeweils entweder den Typ String oder einen Typen in <i>known</i> haben.</p>
 
 <div class="example"><h4>Beispiel</h4><pre><code>SF.Fernkampf <span class="sym">{</span>
   <span class="sym">"</span><span class="metasym">Geschützmeister</span><span class="sym">"</span><span class="sym">,</span> Schnellladen <span class="sym">{</span><span class="sym">"</span><span class="metasym">Bogen</span><span class="sym">"</span><span class="sym">}</span>
 <span class="sym">}</span></code></pre></div>
+
+<h3 id="Meisterschuetze">Meisterschuetze (<a href="#Multivalue">Multivalue</a>)</h3><p>Werte der Prototypenparameter:</p><table class="protoparam"><tr><th>known</th><td><em>keine</em></td></tr></table>
+
+<p>Liste von Talenten, für die Meisterschütze gilt.</p><p>Ein einzelner oder eine Liste von Werten, die jeweils entweder den Typ String oder einen Typen in <i>known</i> haben.</p>
 
 <h3 id="Scharfschuetze">Scharfschuetze (<a href="#Multivalue">Multivalue</a>)</h3><p>Werte der Prototypenparameter:</p><table class="protoparam"><tr><th>known</th><td><em>keine</em></td></tr></table>
 
@@ -778,10 +782,6 @@ einzelnen Seiten beschrieben.</p>
 <h3 id="Schnellladen">Schnellladen (<a href="#Multivalue">Multivalue</a>)</h3><p>Werte der Prototypenparameter:</p><table class="protoparam"><tr><th>known</th><td><em>keine</em></td></tr></table>
 
 <p>Liste von Talenten, für die Schnellladen gilt.</p><p>Ein einzelner oder eine Liste von Werten, die jeweils entweder den Typ String oder einen Typen in <i>known</i> haben.</p>
-
-<h3 id="Meisterschuetze">Meisterschuetze (<a href="#Multivalue">Multivalue</a>)</h3><p>Werte der Prototypenparameter:</p><table class="protoparam"><tr><th>known</th><td><em>keine</em></td></tr></table>
-
-<p>Liste von Talenten, für die Meisterschütze gilt.</p><p>Ein einzelner oder eine Liste von Werten, die jeweils entweder den Typ String oder einen Typen in <i>known</i> haben.</p>
 
 </section><section><h2 id="SF.Waffenlos">SF.Waffenlos (<a href="#Multivalue">Multivalue</a>)</h2><p>Werte der Prototypenparameter:</p><table class="protoparam"><tr><th>known</th><td>(<a href="#Kampfstil">Kampfstil</a>, <em>allow</em>)</td></tr></table>
 
@@ -799,7 +799,7 @@ einzelnen Seiten beschrieben.</p>
 
 <p>Raufen oder Ringen</p>
 
-</section><section><h2 id="SF.Magisch">SF.Magisch (<a href="#Multivalue">Multivalue</a>)</h2><p>Werte der Prototypenparameter:</p><table class="protoparam"><tr><th>known</th><td>(<a href="#MeisterlicheRegeneration">MeisterlicheRegeneration</a>, <em>forbid</em>), (<a href="#Matrixregeneration">Matrixregeneration</a>, <em>merge</em>), <code>"Gefäß der Sterne"</code>, (<a href="#Regeneration">Regeneration</a>, <em>merge</em>)</td></tr></table>
+</section><section><h2 id="SF.Magisch">SF.Magisch (<a href="#Multivalue">Multivalue</a>)</h2><p>Werte der Prototypenparameter:</p><table class="protoparam"><tr><th>known</th><td><code>"Gefäß der Sterne"</code>, (<a href="#Matrixregeneration">Matrixregeneration</a>, <em>merge</em>), (<a href="#MeisterlicheRegeneration">MeisterlicheRegeneration</a>, <em>forbid</em>), (<a href="#Regeneration">Regeneration</a>, <em>merge</em>)</td></tr></table>
 
 <p>Liste magischer Sonderfertigkeiten</p><p>Ein einzelner oder eine Liste von Werten, die jeweils entweder den Typ String oder einen Typen in <i>known</i> haben.</p>
 
@@ -807,13 +807,13 @@ einzelnen Seiten beschrieben.</p>
   <span class="sym">"</span><span class="metasym">Gefäß der Sterne</span><span class="sym">"</span><span class="sym">,</span> Regeneration <span class="sym">{</span>I<span class="sym">},</span> <span class="sym">"</span><span class="metasym">Simultanzaubern</span><span class="sym">"</span><span class="sym">,</span> <span class="sym">"</span><span class="metasym">Zauberroutine</span><span class="sym">"</span>
 <span class="sym">}</span></code></pre></div>
 
-<h3 id="MeisterlicheRegeneration">MeisterlicheRegeneration (<a href="#Matching">Matching</a>)</h3><p>Werte der Prototypenparameter:</p><table class="protoparam"><tr><th>patterns</th><td><code>KL</code>, <code>IN</code>, <code>CH</code></td></tr></table>
-
-<p>Meisterliche Regeneration; gibt die Leiteigenschaft an, auf deren Basis die nächtliche Regeneration berechnet wird.</p>
-
 <h3 id="Matrixregeneration">Matrixregeneration (<a href="#Numbered">Numbered</a>)</h3><p>Werte der Prototypenparameter:</p><table class="protoparam"><tr><th>max</th><td>2</td></tr></table>
 
 <p>Die Sonderfertigkeit Matrixregeneration I und II</p>
+
+<h3 id="MeisterlicheRegeneration">MeisterlicheRegeneration (<a href="#Matching">Matching</a>)</h3><p>Werte der Prototypenparameter:</p><table class="protoparam"><tr><th>patterns</th><td><code>KL</code>, <code>IN</code>, <code>CH</code></td></tr></table>
+
+<p>Meisterliche Regeneration; gibt die Leiteigenschaft an, auf deren Basis die nächtliche Regeneration berechnet wird.</p>
 
 <h3 id="Regeneration">Regeneration (<a href="#Numbered">Numbered</a>)</h3><p>Werte der Prototypenparameter:</p><table class="protoparam"><tr><th>max</th><td>2</td></tr></table>
 
@@ -979,7 +979,7 @@ einzelnen Seiten beschrieben.</p>
 
 <div class="example"><h4>Beispiel</h4><pre><code></code></pre></div>
 
-<h3 id="Tier">Tier (<a href="#Row">Row</a>)</h3><p>Werte der Prototypenparameter:</p><table class="protoparam"><tr><th>items</th><td><ul class="rowitem"><li>Name</li><li><a href="#String">String</a></li><li><em>kein default</em></ul><ul class="rowitem"><li>Art</li><li><a href="#String">String</a></li><li><code><span class="sym">"</span><span class="sym">"</span></code></ul><ul class="rowitem"><li>INI</li><li><a href="#OptNum">OptNum</a></li><li><code><span class="sym">{</span><span class="sym">}</span></code></ul><ul class="rowitem"><li>AT</li><li><a href="#OptNum">OptNum</a></li><li><code><span class="sym">{</span><span class="sym">}</span></code></ul><ul class="rowitem"><li>PA</li><li><a href="#OptNum">OptNum</a></li><li><code><span class="sym">{</span><span class="sym">}</span></code></ul><ul class="rowitem"><li>TP</li><li><a href="#Schaden">Schaden</a></li><li><code><span class="sym">"</span><span class="sym">"</span></code></ul><ul class="rowitem"><li>LE</li><li><a href="#OptNum">OptNum</a></li><li><code><span class="sym">{</span><span class="sym">}</span></code></ul><ul class="rowitem"><li>RS</li><li><a href="#OptNum">OptNum</a></li><li><code><span class="sym">{</span><span class="sym">}</span></code></ul><ul class="rowitem"><li>KO</li><li><a href="#OptNum">OptNum</a></li><li><code><span class="sym">{</span><span class="sym">}</span></code></ul><ul class="rowitem"><li>KO</li><li><a href="#OptNum">OptNum</a></li><li><code><span class="sym">{</span><span class="sym">}</span></code></ul><ul class="rowitem"><li>GS</li><li><a href="#OptNum">OptNum</a></li><li><code><span class="sym">{</span><span class="sym">}</span></code></ul><ul class="rowitem"><li>AU</li><li><a href="#OptNum">OptNum</a></li><li><code><span class="sym">{</span><span class="sym">}</span></code></ul><ul class="rowitem"><li>MR</li><li><a href="#OptNum">OptNum</a></li><li><code><span class="sym">{</span><span class="sym">}</span></code></ul><ul class="rowitem"><li>LO</li><li><a href="#OptNum">OptNum</a></li><li><code><span class="sym">{</span><span class="sym">}</span></code></ul><ul class="rowitem"><li>TK</li><li><a href="#OptNum">OptNum</a></li><li><code><span class="sym">{</span><span class="sym">}</span></code></ul><ul class="rowitem"><li>ZK</li><li><a href="#OptNum">OptNum</a></li><li><code><span class="sym">{</span><span class="sym">}</span></code></ul></td></tr></table>
+<h3 id="Tier">Tier (<a href="#Row">Row</a>)</h3><p>Werte der Prototypenparameter:</p><table class="protoparam"><tr><th>items</th><td><ul class="rowitem"><li>Name</li><li><a href="#String">String</a></li><li><em>kein default</em></ul><ul class="rowitem"><li>Art</li><li><a href="#String">String</a></li><li><code><span class="sym">"</span><span class="sym">"</span></code></ul><ul class="rowitem"><li>INI</li><li><a href="#OptNum">OptNum</a></li><li><code><span class="sym">{</span><span class="sym">}</span></code></ul><ul class="rowitem"><li>AT</li><li><a href="#OptNum">OptNum</a></li><li><code><span class="sym">{</span><span class="sym">}</span></code></ul><ul class="rowitem"><li>PA</li><li><a href="#OptNum">OptNum</a></li><li><code><span class="sym">{</span><span class="sym">}</span></code></ul><ul class="rowitem"><li>TP</li><li><a href="#Schaden">Schaden</a></li><li><code><span class="sym">"</span><span class="sym">"</span></code></ul><ul class="rowitem"><li>LE</li><li><a href="#OptNum">OptNum</a></li><li><code><span class="sym">{</span><span class="sym">}</span></code></ul><ul class="rowitem"><li>RS</li><li><a href="#OptNum">OptNum</a></li><li><code><span class="sym">{</span><span class="sym">}</span></code></ul><ul class="rowitem"><li>KO</li><li><a href="#OptNum">OptNum</a></li><li><code><span class="sym">{</span><span class="sym">}</span></code></ul><ul class="rowitem"><li>GS</li><li><a href="#OptNum">OptNum</a></li><li><code><span class="sym">{</span><span class="sym">}</span></code></ul><ul class="rowitem"><li>AU</li><li><a href="#OptNum">OptNum</a></li><li><code><span class="sym">{</span><span class="sym">}</span></code></ul><ul class="rowitem"><li>MR</li><li><a href="#OptNum">OptNum</a></li><li><code><span class="sym">{</span><span class="sym">}</span></code></ul><ul class="rowitem"><li>LO</li><li><a href="#OptNum">OptNum</a></li><li><code><span class="sym">{</span><span class="sym">}</span></code></ul><ul class="rowitem"><li>TK</li><li><a href="#OptNum">OptNum</a></li><li><code><span class="sym">{</span><span class="sym">}</span></code></ul><ul class="rowitem"><li>ZK</li><li><a href="#OptNum">OptNum</a></li><li><code><span class="sym">{</span><span class="sym">}</span></code></ul></td></tr></table>
 
 <p>Werte eines Tiers.</p>
 
@@ -1078,7 +1078,7 @@ einzelnen Seiten beschrieben.</p>
 
 <p>Name einer Repräsentation.</p>
 
-</section><section><h2 id="Magie.Merkmalskenntnis">Magie.Merkmalskenntnis (<a href="#Multivalue">Multivalue</a>)</h2><p>Werte der Prototypenparameter:</p><table class="protoparam"><tr><th>known</th><td>(<a href="#Elementar">Elementar</a>, <em>merge</em>), (<a href="#Daemonisch">Daemonisch</a>, <em>merge</em>)</td></tr></table>
+</section><section><h2 id="Magie.Merkmalskenntnis">Magie.Merkmalskenntnis (<a href="#Multivalue">Multivalue</a>)</h2><p>Werte der Prototypenparameter:</p><table class="protoparam"><tr><th>known</th><td>(<a href="#Daemonisch">Daemonisch</a>, <em>merge</em>), (<a href="#Elementar">Elementar</a>, <em>merge</em>)</td></tr></table>
 
 <p>Liste gelernter Merkmalskenntnisse</p><p>Ein einzelner oder eine Liste von Werten, die jeweils entweder den Typ String oder einen Typen in <i>known</i> haben.</p>
 
@@ -1099,11 +1099,11 @@ einzelnen Seiten beschrieben.</p>
 
 <p>Ein Zauber.</p>
 
-<h3 id="Merkmale">Merkmale (<a href="#Multivalue">Multivalue</a>)</h3><p>Werte der Prototypenparameter:</p><table class="protoparam"><tr><th>known</th><td>(<a href="#Elementar">Elementar</a>, <em>merge</em>), (<a href="#Daemonisch">Daemonisch</a>, <em>merge</em>)</td></tr></table>
+<h3 id="Merkmale">Merkmale (<a href="#Multivalue">Multivalue</a>)</h3><p>Werte der Prototypenparameter:</p><table class="protoparam"><tr><th>known</th><td>(<a href="#Daemonisch">Daemonisch</a>, <em>merge</em>), (<a href="#Elementar">Elementar</a>, <em>merge</em>)</td></tr></table>
 
 <p>Liste von Merkmalen eines Zaubers.</p><p>Ein einzelner oder eine Liste von Werten, die jeweils entweder den Typ String oder einen Typen in <i>known</i> haben.</p>
 
-</section><section><h2 id="Ereignisse">Ereignisse (<a href="#List">List</a>)</h2><p>Werte der Prototypenparameter:</p><table class="protoparam"><tr><th>items</th><td><a href="#TaW">TaW</a>, <a href="#ZfW">ZfW</a>, <a href="#Spezialisierung">Spezialisierung</a>, <a href="#ProfaneSF">ProfaneSF</a>, <a href="#NahkampfSF">NahkampfSF</a>, <a href="#FernkampfSF">FernkampfSF</a>, <a href="#WaffenlosSF">WaffenlosSF</a>, <a href="#Eigenschaft">Eigenschaft</a>, <a href="#RkW">RkW</a>, <a href="#LkW">LkW</a>, <a href="#Aktiviere">Aktiviere</a>, <a href="#MerkmalSF">MerkmalSF</a>, <a href="#Senkung">Senkung</a>, <a href="#Permanent">Permanent</a>, <a href="#GrosseMeditation">GrosseMeditation</a>, <a href="#Karmalqueste">Karmalqueste</a>, <a href="#Spaetweihe">Spaetweihe</a>, <a href="#Zugewinn">Zugewinn</a>, <a href="#Frei">Frei</a></table>
+</section><section><h2 id="Ereignisse">Ereignisse (<a href="#List">List</a>)</h2><p>Werte der Prototypenparameter:</p><table class="protoparam"><tr><th>items</th><td><a href="#TaW">TaW</a>, <a href="#ZfW">ZfW</a>, <a href="#Spezialisierung">Spezialisierung</a>, <a href="#ProfaneSF">ProfaneSF</a>, <a href="#NahkampfSF">NahkampfSF</a>, <a href="#FernkampfSF">FernkampfSF</a>, <a href="#WaffenlosSF">WaffenlosSF</a>, <a href="#MagischeSF">MagischeSF</a>, <a href="#Eigenschaft">Eigenschaft</a>, <a href="#RkW">RkW</a>, <a href="#LkW">LkW</a>, <a href="#Aktiviere">Aktiviere</a>, <a href="#MerkmalSF">MerkmalSF</a>, <a href="#Senkung">Senkung</a>, <a href="#Permanent">Permanent</a>, <a href="#GrosseMeditation">GrosseMeditation</a>, <a href="#Karmalqueste">Karmalqueste</a>, <a href="#Spaetweihe">Spaetweihe</a>, <a href="#Zugewinn">Zugewinn</a>, <a href="#Frei">Frei</a></table>
 
 <p>Liste von Ereignissen, die auf den Grundcharakter appliziert werden sollen.</p>
 
@@ -1201,6 +1201,10 @@ einzelnen Seiten beschrieben.</p>
 <h3 id="WaffenlosSF">WaffenlosSF (<a href="#Row">Row</a>)</h3><p>Werte der Prototypenparameter:</p><table class="protoparam"><tr><th>items</th><td><ul class="rowitem"><li>SF</li><li><em>beliebig</em></li><li><em>kein default</em></ul><ul class="rowitem"><li>Kosten</li><li><a href="#Ganzzahl">Ganzzahl</a></li><li><em>kein default</em></ul><ul class="rowitem"><li>Methode</li><li><a href="#SFLernmethode">SFLernmethode</a></li><li><code><span class="sym">"</span>Lehrmeister<span class="sym">"</span></code></ul></td></tr></table>
 
 <p>Erlernen einer Waffenlosen Sonderfertigkeit.</p>
+
+<h3 id="MagischeSF">MagischeSF (<a href="#Row">Row</a>)</h3><p>Werte der Prototypenparameter:</p><table class="protoparam"><tr><th>items</th><td><ul class="rowitem"><li>SF</li><li><em>beliebig</em></li><li><em>kein default</em></ul><ul class="rowitem"><li>Kosten</li><li><a href="#Ganzzahl">Ganzzahl</a></li><li><em>kein default</em></ul><ul class="rowitem"><li>Methode</li><li><a href="#SFLernmethode">SFLernmethode</a></li><li><code><span class="sym">"</span>Lehrmeister<span class="sym">"</span></code></ul></td></tr></table>
+
+
 
 <h3 id="Eigenschaft">Eigenschaft (<a href="#Row">Row</a>)</h3><p>Werte der Prototypenparameter:</p><table class="protoparam"><tr><th>items</th><td><ul class="rowitem"><li>Eigenschaft</li><li><a href="#EigName">EigName</a></li><li><em>kein default</em></ul><ul class="rowitem"><li>Zielwert</li><li><a href="#Ganzzahl">Ganzzahl</a></li><li><em>kein default</em></ul><ul class="rowitem"><li>Methode</li><li><a href="#EigSteigerMethode">EigSteigerMethode</a></li><li><code><span class="sym">"</span>Standard<span class="sym">"</span></code></ul></td></tr></table>
 
